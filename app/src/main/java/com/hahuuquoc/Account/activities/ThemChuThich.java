@@ -56,12 +56,24 @@ import java.util.Date;
 import java.util.Locale;
 import java.util.Objects;
 
+import com.google.mlkit.common.model.DownloadConditions;
+import com.google.mlkit.nl.translate.TranslateLanguage;
+import com.google.mlkit.nl.translate.Translation;
+import com.google.mlkit.nl.translate.Translator;
+import com.google.mlkit.nl.translate.TranslatorOptions;
+import android.widget.ArrayAdapter;
+import android.widget.Spinner;
+import android.app.ProgressDialog;
+import android.content.SharedPreferences;
+import com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton;
+
 public class ThemChuThich extends AppCompatActivity implements MoreActionsBottomSheetModal.OnDeleteListener,
         CategoriesBottomSheetModal.OnChooseListener, NhacNhoModelSheet.OnAddListener,
         NhacNhoModelSheet.OnRemoveListener,AttachImageBottomSheetModal.OnChooseImageListener,
-   AttachImageBottomSheetModal.OnChooseVideoListener,
-         MoreActionsBottomSheetModal.OnLockListener,
-        MoreActionsBottomSheetModal.OnSpeechInputListener {
+        AttachImageBottomSheetModal.OnChooseVideoListener,
+        MoreActionsBottomSheetModal.OnLockListener,
+        MoreActionsBottomSheetModal.OnSpeechInputListener,
+        MoreActionsBottomSheetModal.OnTranslateListener {
 
     // Bundle
     private Bundle bundle;
@@ -111,6 +123,15 @@ public class ThemChuThich extends AppCompatActivity implements MoreActionsBottom
     PendingIntent reminderIntent;
     ActivityThemChuThichBinding activityAddNoteBinding;
 
+    // Translation variables
+    private String originalTitle = null;
+    private String originalDescription = null;
+    private boolean isTranslated = false;
+    private ExtendedFloatingActionButton btnRevertTranslation;
+    
+    private final String[] langNames = {"Tiếng Việt", "English", "Español", "Français", "中文", "日本語"};
+    private final String[] langCodes = {TranslateLanguage.VIETNAMESE, TranslateLanguage.ENGLISH, TranslateLanguage.SPANISH, TranslateLanguage.FRENCH, TranslateLanguage.CHINESE, TranslateLanguage.JAPANESE};
+
 
     @SuppressLint("ResourceType")
     @Override
@@ -128,6 +149,9 @@ public class ThemChuThich extends AppCompatActivity implements MoreActionsBottom
         alarm = (AlarmManager)getSystemService(ALARM_SERVICE);
         alarmStartTime = 0;
         reminderSet = "";
+
+        btnRevertTranslation = findViewById(R.id.btn_revert_translation);
+        btnRevertTranslation.setOnClickListener(v -> revertTranslation());
 
         /* note title, text watcher is added
          * to note title to check if it's !Empty
@@ -663,6 +687,116 @@ public class ThemChuThich extends AppCompatActivity implements MoreActionsBottom
             findViewById(R.id.note_video_container).setVisibility(View.VISIBLE);
             // request video path
             selectedVideoPath = requestFilePath(uri);
+        }
+    }
+
+    @Override
+    public void onTranslateListener() {
+        showTranslateDialog();
+    }
+
+    private void showTranslateDialog() {
+        Dialog dialog = new Dialog(this);
+        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
+        dialog.setContentView(R.layout.dialog_translate);
+        dialog.setCancelable(true);
+
+        Spinner spinnerSource = dialog.findViewById(R.id.spinner_source_lang);
+        Spinner spinnerTarget = dialog.findViewById(R.id.spinner_target_lang);
+        
+        ArrayAdapter<String> adapter = new ArrayAdapter<>(this, android.R.layout.simple_spinner_dropdown_item, langNames);
+        spinnerSource.setAdapter(adapter);
+        spinnerTarget.setAdapter(adapter);
+
+        SharedPreferences prefs = getSharedPreferences("TranslatePrefs", MODE_PRIVATE);
+        int sourceIdx = prefs.getInt("sourceIdx", 0);
+        int targetIdx = prefs.getInt("targetIdx", 1);
+        
+        spinnerSource.setSelection(sourceIdx);
+        spinnerTarget.setSelection(targetIdx);
+
+        dialog.findViewById(R.id.btn_swap_lang).setOnClickListener(v -> {
+            int src = spinnerSource.getSelectedItemPosition();
+            int tgt = spinnerTarget.getSelectedItemPosition();
+            spinnerSource.setSelection(tgt);
+            spinnerTarget.setSelection(src);
+        });
+
+        dialog.findViewById(R.id.btn_cancel).setOnClickListener(v -> dialog.dismiss());
+        dialog.findViewById(R.id.btn_translate).setOnClickListener(v -> {
+            int src = spinnerSource.getSelectedItemPosition();
+            int tgt = spinnerTarget.getSelectedItemPosition();
+            
+            SharedPreferences.Editor editor = prefs.edit();
+            editor.putInt("sourceIdx", src);
+            editor.putInt("targetIdx", tgt);
+            editor.apply();
+
+            performTranslation(langCodes[src], langCodes[tgt]);
+            dialog.dismiss();
+        });
+
+        if (dialog.getWindow() != null) {
+            dialog.getWindow().setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
+            dialog.getWindow().setLayout(WindowManager.LayoutParams.MATCH_PARENT, WindowManager.LayoutParams.WRAP_CONTENT);
+        }
+        dialog.show();
+    }
+
+    private void performTranslation(String sourceLang, String targetLang) {
+        if (!isTranslated) {
+            originalTitle = activityAddNoteBinding.noteTitle.getText().toString();
+            originalDescription = noteDescription.getText().toString();
+        }
+
+        TranslatorOptions options = new TranslatorOptions.Builder()
+                .setSourceLanguage(sourceLang)
+                .setTargetLanguage(targetLang)
+                .build();
+        final Translator translator = Translation.getClient(options);
+
+        ProgressDialog progressDialog = new ProgressDialog(this);
+        progressDialog.setMessage("Đang tải mô hình dịch và xử lý...");
+        progressDialog.setCancelable(false);
+        progressDialog.show();
+
+        DownloadConditions conditions = new DownloadConditions.Builder().build();
+        translator.downloadModelIfNeeded(conditions)
+                .addOnSuccessListener(v -> {
+                    // Dịch Title
+                    translator.translate(originalTitle).addOnSuccessListener(translatedTitle -> {
+                        activityAddNoteBinding.noteTitle.setText(translatedTitle);
+                        
+                        // Dịch Description
+                        translator.translate(originalDescription).addOnSuccessListener(translatedDesc -> {
+                            noteDescription.setText(translatedDesc);
+                            isTranslated = true;
+                            btnRevertTranslation.setVisibility(View.VISIBLE);
+                            progressDialog.dismiss();
+                            Toast.makeText(ThemChuThich.this, "Đã dịch thành công!", Toast.LENGTH_SHORT).show();
+                        }).addOnFailureListener(e -> {
+                            progressDialog.dismiss();
+                            Toast.makeText(ThemChuThich.this, "Lỗi dịch mô tả: " + e.getMessage(), Toast.LENGTH_SHORT).show();
+                        });
+                        
+                    }).addOnFailureListener(e -> {
+                        progressDialog.dismiss();
+                        Toast.makeText(ThemChuThich.this, "Lỗi dịch tiêu đề: " + e.getMessage(), Toast.LENGTH_SHORT).show();
+                    });
+                })
+                .addOnFailureListener(e -> {
+                    progressDialog.dismiss();
+                    Toast.makeText(this, "Lỗi tải mô hình: " + e.getMessage(), Toast.LENGTH_SHORT).show();
+                });
+    }
+
+    private void revertTranslation() {
+        if (isTranslated) {
+            activityAddNoteBinding.noteTitle.setText(originalTitle);
+            noteDescription.setText(originalDescription);
+            isTranslated = false;
+            btnRevertTranslation.setVisibility(View.GONE);
+            Toast.makeText(this, "Đã hoàn tác bản dịch", Toast.LENGTH_SHORT).show();
         }
     }
 }

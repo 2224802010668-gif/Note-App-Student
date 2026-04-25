@@ -3,8 +3,13 @@
     package="com.hahuuquoc.hahuuquoc">
 
     <uses-permission android:name="android.permission.INTERNET" />
-    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
-    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"
+        android:maxSdkVersion="32" />
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+        android:maxSdkVersion="29" />
+    <!-- Quyền đọc ảnh/video cho Android 13+ (API 33+) -->
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+    <uses-permission android:name="android.permission.READ_MEDIA_VIDEO" />
     <uses-permission android:name="android.permission.USE_BIOMETRIC" />
     <uses-permission android:name="android.permission.CAMERA"/>
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
@@ -12,6 +17,7 @@
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
 
     <application
+        android:name=".MyApplication"
         android:icon="@drawable/logo"
         android:label="@string/app_name"
         android:requestLegacyExternalStorage="true"
@@ -25,13 +31,17 @@
         <activity android:name="com.hahuuquoc.Account.activities.TrashActivity"
             android:screenOrientation="portrait"/>
         <activity
-            android:name="com.hahuuquoc.Account.DangNhapActivity"
+            android:name="com.hahuuquoc.Account.activities.SplashActivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
-
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
+        </activity>
+        
+        <activity
+            android:name="com.hahuuquoc.Account.DangNhapActivity"
+            android:exported="false">
         </activity>
         <activity android:name="com.hahuuquoc.Account.DangKy"
             android:screenOrientation="portrait"/>
@@ -53,6 +63,8 @@
         <activity
             android:name="com.hahuuquoc.Account.activities.MainActivity"
             android:launchMode="singleTop" />
+        <activity android:name="com.hahuuquoc.Account.activities.UserProfileActivity"
+            android:screenOrientation="portrait" />
 
 
 

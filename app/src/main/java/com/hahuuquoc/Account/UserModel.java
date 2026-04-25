@@ -97,8 +97,8 @@ public class UserModel implements Serializable {
                     @Override
                     public void onComplete(@NonNull Task<AuthResult> task) {
                         if (task.isSuccessful()) {
-                            // Không cần kiểm tra xác thực email
                             callback.OnSucess();
+
                         } else {
                             callback.OnFail();
                         }
@@ -111,20 +111,7 @@ public class UserModel implements Serializable {
         } else {
             callback.OnEmptyEmail();
         }
-    }
 
-    // Đăng nhập ẩn danh cho người dùng chưa có tài khoản
-    public void HandleGuestLogin() {
-        firebaseAuth.signInAnonymously().addOnCompleteListener(new OnCompleteListener<AuthResult>() {
-            @Override
-            public void onComplete(@NonNull Task<AuthResult> task) {
-                if (task.isSuccessful()) {
-                    callback.OnSucess();
-                } else {
-                    callback.OnFail();
-                }
-            }
-        });
     }
 
     public void HandleRegistUser(String email, String pass, String pass1) {
@@ -136,8 +123,9 @@ public class UserModel implements Serializable {
                         @Override
                         public void onComplete(@NonNull Task<AuthResult> task) {
                             if (task.isSuccessful()) {
-                                // Không gửi email xác thực, đăng nhập luôn
+
                                 callback.OnSucess();
+
                             } else {
                                 callback.OnFail();
                             }

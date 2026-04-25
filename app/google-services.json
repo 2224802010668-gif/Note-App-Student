@@ -1,45 +1,44 @@
 {
   "project_info": {
-    "project_number": "833002422384",
-    "project_id": "appnote-e8d9e",
-    "storage_bucket": "appnote-e8d9e.firebasestorage.app"
+    "project_number": "91791083409",
+    "project_id": "note-app-quoc",
+    "storage_bucket": "note-app-quoc.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:833002422384:android:cf818c61116647476334b5",
+        "mobilesdk_app_id": "1:91791083409:android:a50e8c44433721efa7fc30",
         "android_client_info": {
           "package_name": "com.hahuuquoc.hahuuquoc"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "91791083409-o8if31gpn9503b6qr43bm6ef33nk4vlk.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.hahuuquoc.hahuuquoc",
+            "certificate_hash": "310eaf84e7941e92726285e05191f372bf4d2589"
+          }
+        },
+        {
+          "client_id": "91791083409-42sa2jlqkig8napr4i1skecp4rbtadec.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
-          "current_key": "AIzaSyCOS4mMu1Y6zWQ1t0lYnGskSfArDK-pgi4"
+          "current_key": "AIzaSyDn4GKFH1P_WG_3lqb1vexvql96GIy7cYk"
         }
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
-        }
-      }
-    },
-    {
-      "client_info": {
-        "mobilesdk_app_id": "1:833002422384:android:9fbd139862ce6f946334b5",
-        "android_client_info": {
-          "package_name": "com.nguyenquocthai.nguyenquocthai"
-        }
-      },
-      "oauth_client": [],
-      "api_key": [
-        {
-          "current_key": "AIzaSyCOS4mMu1Y6zWQ1t0lYnGskSfArDK-pgi4"
-        }
-      ],
-      "services": {
-        "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "91791083409-42sa2jlqkig8napr4i1skecp4rbtadec.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
         }
       }
     }

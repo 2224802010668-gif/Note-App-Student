@@ -75,7 +75,7 @@ public class NotesAdapter extends RecyclerView.Adapter<NotesAdapter.NoteViewHold
 
     class NoteViewHolder extends RecyclerView.ViewHolder {
 
-        public RelativeLayout layout;
+        public com.google.android.material.card.MaterialCardView layout;
         public RelativeLayout noteContainer;
 
         TextView noteTitle;
@@ -129,17 +129,17 @@ public class NotesAdapter extends RecyclerView.Adapter<NotesAdapter.NoteViewHold
 
             // set note selected
             if (note.isNote_selected()) {
-                layout.setBackgroundResource(R.drawable.note_background_border);
+                layout.setStrokeWidth(4);
+                layout.setStrokeColor(Color.parseColor("#FF5722")); // Accent color for selection
             } else {
-                layout.setBackgroundResource(R.drawable.note_background);
+                layout.setStrokeWidth(0);
             }
 
             // set note background
-            GradientDrawable shape = (GradientDrawable) layout.getBackground();
             if (note.getNote_color() != null) {
-                shape.setColor(Color.parseColor(note.getNote_color()));
+                layout.setCardBackgroundColor(Color.parseColor(note.getNote_color()));
             } else {
-                shape.setColor(Color.parseColor("#ebebeb"));
+                layout.setCardBackgroundColor(Color.parseColor("#ebebeb"));
             }
 
             if (note.isNote_locked()) {
@@ -227,16 +227,16 @@ public class NotesAdapter extends RecyclerView.Adapter<NotesAdapter.NoteViewHold
     private void toggleCheckedItem(NoteViewHolder holder, Note note, int position) {
         // apply border to item
         if (selectedItems.get(position, false)) {
-            holder.layout.setBackgroundResource(R.drawable.note_background_border);
+            holder.layout.setStrokeWidth(4);
+            holder.layout.setStrokeColor(Color.parseColor("#FF5722")); // Accent color
         } else {
-            holder.layout.setBackgroundResource(R.drawable.note_background);
+            holder.layout.setStrokeWidth(0);
         }
         // check if note has background color
-        GradientDrawable shape = (GradientDrawable) holder.layout.getBackground();
         if (note.getNote_color() != null) {
-            shape.setColor(Color.parseColor(note.getNote_color()));
+            holder.layout.setCardBackgroundColor(Color.parseColor(note.getNote_color()));
         } else {
-            shape.setColor(Color.parseColor("#ebebeb"));
+            holder.layout.setCardBackgroundColor(Color.parseColor("#ebebeb"));
         }
         // reset current index (-1).
         if (currentSelectedIndex == position) {

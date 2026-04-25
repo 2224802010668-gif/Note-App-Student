@@ -21,22 +21,18 @@
         android:textSize="15sp"
         android:textStyle="bold" />
 
-    <Button
+    <com.google.android.material.button.MaterialButton
         android:id="@id/add_category"
-
+        style="@style/Widget.MaterialComponents.Button.TextButton"
         android:layout_width="match_parent"
-        android:layout_height="36dp"
+        android:layout_height="wrap_content"
         android:layout_gravity="center_horizontal"
         android:layout_marginStart="20dp"
         android:layout_marginTop="15dp"
         android:layout_marginEnd="20dp"
-        android:background="@drawable/button_mini_dark"
-        android:gravity="center"
-        android:paddingStart="15dp"
-        android:paddingEnd="15dp"
         android:text="@string/add_new_category"
         android:textAllCaps="true"
-        android:textColor="?color_light"
+        android:textColor="?attr/colorPrimary"
         android:textSize="13sp"
         android:textStyle="bold"
         tools:ignore="HardcodedText,SmallSp" />

@@ -31,19 +31,17 @@
                 app:tint="@color/colorPrimaryDark"
                 tools:ignore="ContentDescription" />
 
-            <Button
+            <com.google.android.material.button.MaterialButton
                 android:id="@id/note_save"
-                style="@style/Widget.AppCompat.Button.Borderless"
-                android:layout_width="60dp"
-                android:layout_height="27dp"
+                style="@style/Widget.MaterialComponents.Button.TextButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
                 android:layout_alignParentEnd="true"
                 android:layout_centerVertical="true"
-                android:background="@drawable/button_mini"
                 android:enabled="false"
-                android:gravity="center"
                 android:text="@string/save"
                 android:textAllCaps="true"
-                android:textColor="@color/color_white"
+                android:textColor="?attr/colorPrimary"
                 android:textSize="12sp"
                 android:textStyle="bold"
                 tools:ignore="HardcodedText,SmallSp" />
@@ -60,77 +58,101 @@
                 android:layout_height="match_parent"
                 android:orientation="vertical">
 
-                <RelativeLayout
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="20dp"
-                    android:layout_marginTop="10dp"
-                    android:layout_marginEnd="15dp">
-
-                    <TextView
-                        android:id="@id/note_created_at"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_alignParentStart="true"
-                        android:hint="03.12.2003, 12:00 PM"
-                        android:textColor="@color/colorPrimaryDark"
-                        tools:ignore="HardcodedText,RelativeOverlap" />
-
-                    <TextView
-                        android:id="@id/note_category"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_alignParentEnd="true"
-                        android:text="@string/category"
-                        android:textColor="@color/colorPrimaryDark"
-                        tools:ignore="HardcodedText,RelativeOverlap" />
-
-                </RelativeLayout>
-
-                <EditText
-                    android:id="@id/note_title"
+                <LinearLayout
                     android:layout_width="match_parent"
-                    android:layout_height="40dp"
+                    android:layout_height="wrap_content"
                     android:layout_marginStart="15dp"
                     android:layout_marginTop="10dp"
                     android:layout_marginEnd="15dp"
-                    android:background="@drawable/input_rectangle_background"
+                    android:orientation="horizontal">
+
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_marginEnd="8dp"
+                        android:hint="Thời gian tạo"
+                        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@id/note_created_at"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:textColor="?attr/colorOnSurface"
+                            android:textSize="13sp"
+                            android:focusable="false"
+                            android:clickable="false"
+                            android:cursorVisible="false" />
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_marginStart="8dp"
+                        android:hint="Danh mục"
+                        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@id/note_category"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@string/category"
+                            android:textColor="?attr/colorOnSurface"
+                            android:textSize="13sp"
+                            android:focusable="false"
+                            android:clickable="true"
+                            android:cursorVisible="false" />
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                </LinearLayout>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="15dp"
+                    android:layout_marginTop="10dp"
+                    android:layout_marginEnd="15dp"
                     android:hint="@string/type_a_title_here"
-                    android:inputType="textCapSentences"
-                    android:paddingStart="15dp"
-                    android:paddingTop="10dp"
-                    android:paddingEnd="15dp"
-                    android:paddingBottom="10dp"
-                    android:textColor="@color/colorPrimaryDark"
-                    android:textColorHint="@color/colorPrimaryDark"
-                    android:textDirection="locale"
-                    android:textSize="13sp"
-                    android:textStyle="bold"
-                    tools:ignore="Autofill" />
+                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@id/note_title"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="textCapSentences"
+                        android:paddingTop="15dp"
+                        android:paddingBottom="15dp"
+                        android:textColor="?attr/colorOnSurface"
+                        android:textDirection="locale"
+                        android:textSize="14sp"
+                        android:textStyle="bold" />
+                </com.google.android.material.textfield.TextInputLayout>
 
 
 
-                <EditText
-                    android:id="@id/note_description"
+                <com.google.android.material.textfield.TextInputLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="15dp"
-                    android:layout_marginTop="5dp"
+                    android:layout_marginTop="15dp"
                     android:layout_marginEnd="15dp"
-                    android:background="@drawable/input_rectangle_background_color"
-                    android:gravity="top"
                     android:hint="@string/note_description"
-                    android:inputType="textCapSentences|textMultiLine"
-                    android:minHeight="100dp"
-                    android:paddingStart="15dp"
-                    android:paddingTop="10dp"
-                    android:paddingEnd="15dp"
-                    android:paddingBottom="10dp"
-                    android:textColor="@color/color_dark"
-                    android:textColorHint="@color/color_dark"
-                    android:textDirection="locale"
-                    android:textSize="13sp"
-                    tools:ignore="Autofill" />
+                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@id/note_description"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="top"
+                        android:inputType="textCapSentences|textMultiLine"
+                        android:minHeight="150dp"
+                        android:paddingTop="15dp"
+                        android:paddingBottom="15dp"
+                        android:textColor="?attr/colorOnSurface"
+                        android:textDirection="locale"
+                        android:textSize="14sp" />
+                </com.google.android.material.textfield.TextInputLayout>
 
                 <HorizontalScrollView
                     android:layout_width="wrap_content"
@@ -317,6 +339,19 @@
 
     </LinearLayout>
 
-    <include layout="@layout/note_actions" />
+    <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
+        android:id="@+id/btn_revert_translation"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_above="@+id/note_actions_container"
+        android:layout_alignParentEnd="true"
+        android:layout_margin="16dp"
+        android:text="Hoàn tác"
+        app:icon="@drawable/ic_translate"
+        android:visibility="gone" />
+
+    <include 
+        android:id="@+id/note_actions_container"
+        layout="@layout/note_actions" />
 
 </RelativeLayout>

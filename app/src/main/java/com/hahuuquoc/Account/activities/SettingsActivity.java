@@ -37,7 +37,18 @@ public class SettingsActivity extends AppCompatActivity implements PinOptionsBot
         binding.signout.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
+                // Đăng xuất Firebase
                 FirebaseAuth.getInstance().signOut();
+                
+                // Đăng xuất Google Sign-In để lần sau hiện lại bảng chọn tài khoản
+                com.google.android.gms.auth.api.signin.GoogleSignInOptions gso = 
+                        new com.google.android.gms.auth.api.signin.GoogleSignInOptions.Builder(com.google.android.gms.auth.api.signin.GoogleSignInOptions.DEFAULT_SIGN_IN)
+                        .requestIdToken(getString(R.string.default_web_client_id))
+                        .requestEmail()
+                        .build();
+                com.google.android.gms.auth.api.signin.GoogleSignInClient googleSignInClient = com.google.android.gms.auth.api.signin.GoogleSignIn.getClient(SettingsActivity.this, gso);
+                googleSignInClient.signOut();
+
                 startActivity(new Intent(SettingsActivity.this, DangNhapActivity.class));
             }
         });

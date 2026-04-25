@@ -93,33 +93,18 @@
         android:layout_marginEnd="15dp"
         android:visibility="gone" />
 
-    <androidx.cardview.widget.CardView
+    <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
         android:id="@id/add_note"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        app:cardElevation="0dp"
         android:layout_alignParentBottom="true"
         android:layout_centerHorizontal="true"
-        android:layout_marginBottom="20dp"
-        app:cardCornerRadius="15dp"
-        app:cardBackgroundColor="@color/colorPrimary">
-
-        <LinearLayout
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:padding="5dp"
-            android:orientation="horizontal">
-
-            <ImageView
-                android:layout_width="30dp"
-                android:layout_height="30dp"
-                android:padding="7dp"
-                android:src="@drawable/icon_plus"
-                app:tint="?color_light"
-                tools:ignore="ContentDescription" />
-
-        </LinearLayout>
-
-    </androidx.cardview.widget.CardView>
+        android:layout_marginBottom="24dp"
+        android:text="Thêm ghi chú"
+        android:textColor="@color/color_white"
+        app:icon="@drawable/icon_plus"
+        app:iconTint="@color/color_white"
+        android:backgroundTint="?attr/colorPrimary"
+        app:elevation="6dp" />
 
 </RelativeLayout>

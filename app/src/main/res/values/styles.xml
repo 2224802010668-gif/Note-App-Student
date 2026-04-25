@@ -1,9 +1,9 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
 
-    <style name="AppTheme" parent="Theme.AppCompat.Light.NoActionBar">
-        <item name="colorPrimary">#0000cd</item>
-        <item name="colorPrimaryDark">#FF5722</item>
-        <item name="colorAccent">@color/color_theme</item>
+    <style name="AppTheme" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/colorPrimary</item>
+        <item name="colorPrimaryDark">@color/colorPrimaryDark</item>
+        <item name="colorAccent">@color/colorAccent</item>
         <item name="color_light">@color/color_white</item>
         <item name="color_background">@color/colorBackgroundLight</item>
         <item name="color_lighter">@color/color_light_white</item>
@@ -12,26 +12,11 @@
         <item name="color_light_separate">@color/color_white</item>
         <item name="divider_inline">@drawable/divider_inline_light</item>
         <item name="color_icon">@color/color_grey_lighter</item>
-        <item name="item_drawer">@color/navigation_drawer_item_color_light</item>
         <item name="android:windowActivityTransitions" tools:ignore="NewApi">true</item>
         <item name="bottomSheetDialogTheme">@style/AppBottomSheetDialogTheme</item>
-    </style>
-
-    <style name="DarkTheme" parent="Theme.AppCompat.Light.NoActionBar">
-        <item name="colorPrimary">#0000cd</item>
-        <item name="colorPrimaryDark">#0000cd</item>
-        <item name="colorAccent">@color/color_theme</item>
-        <item name="color_light">@color/color_dark</item>
-        <item name="color_background">@color/color_dark</item>
-        <item name="color_lighter">@color/color_darker</item>
-        <item name="color_dark">@color/color_white</item>
-        <item name="color_grey">@color/reverse_dark</item>
-        <item name="color_light_separate">@color/reverse_dark</item>
-        <item name="divider_inline">@drawable/divider_inline_dark</item>
-        <item name="color_icon">@color/reverse_dark</item>
-        <item name="item_drawer">@color/navigation_drawer_item_color_dark</item>
-        <item name="android:windowActivityTransitions" tools:ignore="NewApi">true</item>
-        <item name="bottomSheetDialogTheme">@style/AppBottomSheetDialogTheme</item>
+        <!-- Material specifics -->
+        <item name="android:statusBarColor">?attr/colorPrimaryDark</item>
+        <item name="android:windowBackground">@color/colorBackgroundLight</item>
     </style>
 
     <style name="DetailAnimation">

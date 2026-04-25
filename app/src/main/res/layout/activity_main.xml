@@ -136,14 +136,13 @@
     </LinearLayout>
     <LinearLayout
         android:layout_marginTop="15dp"
+        android:gravity="center"
         android:orientation="horizontal"
         android:layout_width="match_parent"
-        android:layout_marginLeft="40dp"
         android:layout_height="wrap_content">
 
         <androidx.cardview.widget.CardView
             android:layout_margin="10dp"
-            android:layout_marginRight="100dp"
             android:id="@+id/caidat"
             android:layout_width="150dp"
             app:cardCornerRadius="10dp"
@@ -164,6 +163,36 @@
                     android:textSize="18sp"
                     android:textColor="@android:color/background_dark"
                     android:text="Cài Đặt"
+                    android:layout_gravity="center"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"/>
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+
+        <androidx.cardview.widget.CardView
+            android:layout_margin="10dp"
+            android:layout_marginLeft="15dp"
+            android:id="@+id/hoso"
+            android:layout_width="150dp"
+            app:cardCornerRadius="10dp"
+            app:cardElevation="8dp"
+            app:cardBackgroundColor="@android:color/background_light"
+            android:layout_height="150dp">
+            <LinearLayout
+                android:orientation="vertical"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent">
+                <ImageView
+                    android:layout_gravity="center"
+                    android:src="@drawable/ic_profile"
+                    android:layout_marginTop="20dp"
+                    android:layout_width="90dp"
+                    android:layout_height="90dp"
+                    app:tint="@color/colorPrimary" />
+                <TextView
+                    android:textSize="18sp"
+                    android:textColor="@android:color/background_dark"
+                    android:text="Hồ sơ"
                     android:layout_gravity="center"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"/>

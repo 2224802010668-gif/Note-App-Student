@@ -53,6 +53,10 @@ public class MoreActionsBottomSheetModal extends BottomSheetDialogFragment {
         void onSpeechInputListener(int requestCode, String text);
     }
 
+    public interface OnTranslateListener {
+        void onTranslateListener();
+    }
+
     private final int REQUEST_DELETE_NOTE_CODE = 3;
     private final int REQUEST_DISCARD_NOTE_CODE = 4;
     public static final int REQUEST_LOCK_NOTE_CODE = 5;
@@ -66,6 +70,7 @@ public class MoreActionsBottomSheetModal extends BottomSheetDialogFragment {
     OnDeleteListener onDeleteListener;
     OnLockListener onLockListener;
     OnSpeechInputListener onSpeechInputListener;
+    OnTranslateListener onTranslateListener;
 
     public MoreActionsBottomSheetModal() {
 
@@ -90,6 +95,12 @@ public class MoreActionsBottomSheetModal extends BottomSheetDialogFragment {
             onSpeechInputListener = (OnSpeechInputListener) context;
         } catch (final ClassCastException e) {
             throw new ClassCastException(context.toString() + " must implement onSpeechInputListener");
+        }
+
+        try {
+            onTranslateListener = (OnTranslateListener) context;
+        } catch (final ClassCastException e) {
+            throw new ClassCastException(context.toString() + " must implement onTranslateListener");
         }
     }
 
@@ -137,6 +148,15 @@ public class MoreActionsBottomSheetModal extends BottomSheetDialogFragment {
         } else {
             lockNoteText.setText(getString(R.string.lock));
         }
+
+        // translate note
+        LinearLayout translateNote = view.findViewById(R.id.translate_note);
+        translateNote.setOnClickListener(v -> {
+            if (onTranslateListener != null) {
+                onTranslateListener.onTranslateListener();
+            }
+            dismiss();
+        });
 
 
 
